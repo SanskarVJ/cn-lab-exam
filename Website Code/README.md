@@ -1,7 +1,7 @@
 # CN Lab
 
 Computer Networks laboratory work — 16 C++ programs and 10 Cisco Packet Tracer
-topologies, all in `files/`.
+topologies, each experiment in its own `Exp NN ...` folder.
 
 Built and published at **cnlab** on Vercel. This archive is the same content the
 site serves, so everything works offline.
