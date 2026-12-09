@@ -1,0 +1,34 @@
+enable
+configure terminal
+hostname S1
+no ip domain-lookup
+enable secret class123
+line console 0
+ password cisco
+ login
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Authorised users only#
+vlan 10
+ name STUDENT
+ exit
+vlan 20
+ name STAFF
+ exit
+interface range fastEthernet 0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+ exit
+interface range fastEthernet 0/3 - 4
+ switchport mode access
+ switchport access vlan 20
+ exit
+interface gigabitEthernet 0/1
+ switchport mode trunk
+ exit
+end
+write memory

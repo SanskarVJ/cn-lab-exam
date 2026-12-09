@@ -1,0 +1,18 @@
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret class123
+interface gigabitEthernet 0/0
+ no shutdown
+ exit
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ exit
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+ exit
+end
+write memory

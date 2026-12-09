@@ -1,0 +1,57 @@
+CN LAB: RUN THE CODE
+====================
+
+Open an experiment folder and double-click RUN.bat
+It compiles the programs and opens the windows for you.
+The first RUN in each folder can take a few seconds.
+
+Where a program asks for an IP, type 127.0.0.1 when both windows are on this PC.
+If Windows Firewall asks, click Allow access.
+
+
+WHAT TO TYPE
+------------
+Exp 01  data 01001110, then choice 7
+Exp 03  simple:  A, 7, 5
+        network: in SENDER type 127.0.0.1, A, 7, 5
+Exp 04  simple:  1101011011, 10011, 3
+        network: in SENDER type 127.0.0.1, 1101011011, 10011, 3
+Exp 05  RECEIVER: 3       then SENDER: 127.0.0.1, HELLO, 1
+Exp 06  SENDER: 127.0.0.1, 6, 4, 2
+Exp 07  RECEIVER: 4       then SENDER: 127.0.0.1, 6, 4, 2
+Exp 10a CLIENT: 127.0.0.1
+Exp 10b CLIENT: 127.0.0.1, notes.txt
+Exp 11  CLIENT: 127.0.0.1, then 12 + 5 or sin 30, and exit to stop
+Exp 12  CLIENT: 127.0.0.1, audio.mp3   (run again for video.mp4)
+Exp 13  SENDER: 127.0.0.1, then script.py, notes.txt, audio.mp3, video.mp4, exit
+Exp 16  1 and www.google.com, then 2 and 8.8.8.8 (needs internet)
+Exp 17  exp10a_tcp_hello.pcap
+Exp 18  both CLIENT windows: 127.0.0.1 and a name, then chat, bye to stop
+Exp 19  PC-A: 5001, 127.0.0.1, 5002     PC-B: 5002, 127.0.0.1, 5001
+
+Received files are saved in the same folder as received_... (TCP) or udp_... (UDP).
+
+Exp 02b, 08, 09 and 15 have router and switch commands.
+Copy them into the CLI tab in Packet Tracer.
+Exp 02a and 14 have no program. See the main PDF, pages 13 and 75.
+
+
+ON TWO PCs
+----------
+1. Connect both to the same Wi-Fi. Copy this folder to both.
+2. Run RUN.bat on both. Use only the SERVER window on one PC and only the CLIENT
+   window on the other. Close the windows you do not need.
+3. On the server PC type ipconfig in Command Prompt, and use its IPv4 address
+   in the client instead of 127.0.0.1.
+
+
+COMPILE BY HAND (practise this, the lab PC may not have RUN.bat)
+----------------------------------------------------------------
+Windows: g++ file.cpp -o file.exe -lws2_32
+Linux:   g++ file.cpp -o file -pthread       (or: bash compile_linux.sh)
+
+IF IT FAILS
+-----------
+Bind failed       An old server window is still open. Close it.
+Connect failed    Start the server first, and check the IP.
+Permission denied while compiling   Close the old program windows, then run again.
